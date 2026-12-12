@@ -2,11 +2,13 @@
 
 ## Project Structure & Module Organization
 
-This is a Java 17 Maven project packaged as a Spring Boot jar. Application code lives under `src/main/java/io/github/opensabre/sysadmin`, with feature packages for `audit`, `captcha`, `notification`, `ratelimit`, and shared helpers under `common`. The entry point is `SysadminApplication`.
+This is a Maven project packaged as a Spring Boot jar. Application code lives under `src/main/java/io/github/opensabre/sysadmin`, with feature packages for `audit`, `captcha`, `notification`, `ratelimit`, and shared helpers under `common`. The entry point is `SysadminApplication`.
 
 Configuration files are in `src/main/resources`, including `application.yml`, `bootstrap.yml`, rate-limit examples, and database scripts in `src/main/resources/db`. Tests and test-only controllers belong in `src/test/java`; keep package names aligned with the production package being exercised.
 
 ## Build, Test, and Development Commands
+
+Use JDK 25 for local Maven builds to match CI. Maven compiles with `--release 21`. Check the JDK Maven uses with `mvn -v`.
 
 - `mvn clean package`: compile, run tests, and build the executable jar in `target/`.
 - `mvn test`: run the test suite with Spring Boot test support and H2 test dependencies.
